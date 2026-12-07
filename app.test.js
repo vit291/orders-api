@@ -48,3 +48,10 @@ test("unknown order returns 404", async () => {
   assert.strictEqual(res.status, 404);
   server.close();
 });
+
+test("GET /health shows where orders are stored", async () => {
+  const { server, url } = await start();
+  const health = await fetch(`${url}/health`).then((r) => r.json());
+  assert.strictEqual(health.storage, "memory");
+  server.close();
+});

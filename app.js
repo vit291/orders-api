@@ -10,7 +10,11 @@ function buildApp(store = createStore()) {
   app.use(express.static(path.join(__dirname, "public")));
 
   app.get("/health", (req, res) => {
-    res.json({ status: "ok", version: process.env.APP_VERSION || "dev" });
+    res.json({
+      status: "ok",
+      version: process.env.APP_VERSION || "dev",
+      storage: process.env.DATABASE_URL ? "postgres" : "memory",
+    });
   });
 
   app.post("/orders", async (req, res) => {
